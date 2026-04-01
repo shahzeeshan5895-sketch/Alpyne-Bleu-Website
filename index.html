@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alpyne Bleu — Prebiotic Fiber Infused Water</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0a1628;
+      --navy-mid: #122040;
+      --navy-light: #1a3060;
+      --gold: #c9a84c;
+      --gold-light: #e2c47a;
+      --gold-pale: #f5e6c0;
+      --white: #ffffff;
+      --off-white: #f8f5ef;
+      --text-light: #d4c9b0;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--white);
+      color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: rgba(10, 22, 40, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--white); font-style: italic; }
+
+    nav ul { list-style: none; display: flex; gap: 2.2rem; }
+    nav ul li a {
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      transition: color 0.3s;
+    }
+    nav ul li a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 50%, #0d2050 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      padding: 0 5%;
+    }
+
+    .hero-bg-circles {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .hero-bg-circles::before {
+      content: '';
+      position: absolute; top: -20%; right: -10%;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    }
+    .hero-bg-circles::after {
+      content: '';
+      position: absolute; bottom: -15%; left: -5%;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(26,48,96,0.6) 0%, transparent 70%);
+    }
+
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 4rem;
+      max-width: 1200px; width: 100%;
+      position: relative; z-index: 2;
+    }
+
+    .hero-content { padding-top: 5rem; }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); font-weight: 600;
+      border: 1px solid rgba(201,168,76,0.4);
+      padding: 0.4rem 1rem; border-radius: 20px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 1.12;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title .brand-name {
+      color: var(--gold);
+      font-style: italic;
+      display: block;
+    }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--gold-pale);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-desc {
+      font-size: 0.92rem;
+      line-height: 1.9;
+      color: var(--text-light);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      padding: 0.85rem 2rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--navy);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 1.8px; text-transform: uppercase;
+      border: none; border-radius: 3px; cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.3s, transform 0.3s;
+      display: inline-block;
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+
+    .btn-outline {
+      padding: 0.85rem 2rem;
+      background: transparent;
+      color: var(--gold);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 1.8px; text-transform: uppercase;
+      border: 1px solid var(--gold);
+      border-radius: 3px; cursor: pointer;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s, transform 0.3s;
+      display: inline-block;
+    }
+    .btn-outline:hover { background: var(--gold); color: var(--navy); transform: translateY(-2px); }
+
+    /* Bottle mockup */
+    .hero-visual {
+      display: flex; justify-content: center; align-items: center;
+      padding-top: 5rem;
+    }
+
+    .bottle-wrapper {
+      position: relative; width: 220px;
+    }
+
+    .bottle-glow {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 300px; height: 500px;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .bottle {
+      width: 100%; position: relative; z-index: 1;
+    }
+
+    .bottle-svg {
+      width: 180px; margin: 0 auto; display: block;
+    }
+
+    .bottle-sizes {
+      display: flex; justify-content: center; gap: 1rem; margin-top: 1.5rem;
+    }
+
+    .bottle-size-tag {
+      font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold); font-weight: 600;
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 0.3rem 0.8rem; border-radius: 20px;
+      background: rgba(201,168,76,0.05);
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 6rem 5%; }
+
+    .section-eyebrow {
+      font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-divider {
+      width: 50px; height: 2px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      margin-bottom: 2rem;
+    }
+
+    .section-desc {
+      font-size: 0.95rem; line-height: 1.9; font-weight: 300;
+      color: #444; max-width: 620px;
+    }
+
+    /* ── BENEFITS ── */
+    #benefits {
+      background: var(--off-white);
+    }
+
+    .benefits-header { text-align: center; margin-bottom: 4rem; }
+    .benefits-header .section-divider { margin: 0 auto 2rem; }
+    .benefits-header .section-desc { margin: 0 auto; }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem; max-width: 1200px; margin: 0 auto;
+    }
+
+    .benefit-card {
+      background: var(--white);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-top: 3px solid var(--gold);
+      padding: 2.5rem 2rem;
+      border-radius: 4px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .benefit-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+
+    .benefit-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.4rem;
+    }
+
+    .benefit-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; margin-bottom: 0.8rem;
+      color: var(--navy);
+    }
+
+    .benefit-card p {
+      font-size: 0.88rem; line-height: 1.8; color: #555; font-weight: 300;
+    }
+
+    /* ── COMPARISON ── */
+    #comparison {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    #comparison .section-title { color: var(--white); }
+    #comparison .section-desc { color: var(--text-light); }
+
+    .comparison-intro { max-width: 1200px; margin: 0 auto 3.5rem; }
+
+    .comparison-table-wrapper {
+      max-width: 1100px; margin: 0 auto;
+      overflow-x: auto;
+    }
+
+    .comparison-table {
+      width: 100%; border-collapse: collapse;
+    }
+
+    .comparison-table th {
+      padding: 1.2rem 1.5rem;
+      font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .comparison-table th.col-feature {
+      text-align: left; color: var(--text-light); width: 40%;
+    }
+
+    .comparison-table th.col-brand {
+      text-align: center;
+      background: rgba(201,168,76,0.1);
+      border-radius: 4px 4px 0 0;
+    }
+
+    .th-alpyne { color: var(--gold); }
+    .th-suntory { color: #a0b8d8; }
+
+    .comparison-table td {
+      padding: 1rem 1.5rem;
+      font-size: 0.88rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-weight: 300;
+    }
+
+    .comparison-table td.col-feature { color: var(--text-light); }
+
+    .comparison-table td.col-alpyne {
+      text-align: center;
+      background: rgba(201,168,76,0.05);
+      color: var(--gold-pale);
+    }
+
+    .comparison-table td.col-suntory {
+      text-align: center; color: #a0b8d8;
+    }
+
+    .check { color: #4caf84; font-size: 1.1rem; }
+    .cross { color: #e05a5a; font-size: 1.1rem; }
+
+    .comparison-note {
+      margin-top: 2rem;
+      font-size: 0.78rem; color: rgba(255,255,255,0.35);
+      font-style: italic; text-align: center;
+    }
+
+    /* ── SCIENCE ── */
+    #science {
+      background: var(--white);
+    }
+
+    .science-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: start;
+      max-width: 1200px; margin: 0 auto;
+    }
+
+    .science-content .section-desc { max-width: 100%; }
+
+    .science-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.5rem; margin-top: 2.5rem;
+    }
+
+    .stat-box {
+      background: var(--off-white);
+      border-left: 3px solid var(--gold);
+      padding: 1.5rem;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--navy); line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+      font-size: 0.78rem; color: #777;
+      font-weight: 500; letter-spacing: 0.5px;
+      line-height: 1.5;
+    }
+
+    .science-papers { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .paper-card {
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 4px; padding: 1.8rem;
+      background: var(--white);
+      transition: border-color 0.3s;
+    }
+    .paper-card:hover { border-color: var(--gold); }
+
+    .paper-tag {
+      display: inline-block;
+      font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold); font-weight: 600;
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 0.25rem 0.7rem; border-radius: 20px;
+      margin-bottom: 0.9rem;
+    }
+
+    .paper-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; margin-bottom: 0.6rem; color: var(--navy);
+    }
+
+    .paper-card p {
+      font-size: 0.83rem; line-height: 1.7; color: #555; font-weight: 300;
+    }
+
+    .paper-source {
+      font-size: 0.72rem; color: #999; margin-top: 0.6rem;
+      font-style: italic;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--navy-mid);
+      color: var(--white);
+    }
+
+    #about .section-title { color: var(--white); }
+
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+      max-width: 1200px; margin: 0 auto;
+    }
+
+    .about-text p {
+      font-size: 0.92rem; line-height: 2; color: var(--text-light);
+      font-weight: 300; margin-bottom: 1.2rem;
+    }
+
+    .about-values {
+      display: flex; flex-direction: column; gap: 1.2rem;
+    }
+
+    .value-item {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      padding: 1.4rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: 4px;
+    }
+
+    .value-icon {
+      font-size: 1.6rem; flex-shrink: 0; margin-top: 0.1rem;
+    }
+
+    .value-item h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; color: var(--gold-pale); margin-bottom: 0.4rem;
+    }
+
+    .value-item p {
+      font-size: 0.83rem; line-height: 1.7; color: var(--text-light); font-weight: 300;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--off-white);
+    }
+
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.4fr;
+      gap: 4rem; max-width: 1100px; margin: 0 auto;
+    }
+
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; margin-bottom: 1.5rem; color: var(--navy);
+    }
+
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .contact-item-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: var(--navy);
+      border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-size: 1rem;
+      margin-top: 0.1rem;
+    }
+
+    .contact-item-text strong {
+      display: block; font-size: 0.75rem;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 0.2rem;
+    }
+
+    .contact-item-text span {
+      font-size: 0.88rem; color: #444; font-weight: 400;
+    }
+
+    .social-links { display: flex; gap: 0.8rem; margin-top: 2rem; }
+
+    .social-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      background: var(--navy);
+      color: var(--gold); font-size: 0.78rem;
+      font-weight: 600; letter-spacing: 1px;
+      text-decoration: none; border-radius: 3px;
+      transition: background 0.3s;
+    }
+    .social-link:hover { background: var(--navy-light); }
+
+    /* Contact Form */
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    .form-group label {
+      font-size: 0.72rem; letter-spacing: 1.5px;
+      text-transform: uppercase; font-weight: 600;
+      color: var(--navy);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 0.9rem 1rem;
+      background: var(--white);
+      border: 1px solid rgba(10,22,40,0.15);
+      border-radius: 3px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem; color: var(--navy);
+      transition: border-color 0.3s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 130px; }
+
+    .form-submit {
+      padding: 1rem 2.5rem;
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: var(--gold);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 3px; cursor: pointer;
+      align-self: flex-start;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .form-submit:hover { background: var(--navy-light); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: var(--text-light);
+      text-align: center;
+      padding: 2.5rem 5%;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: var(--gold);
+      letter-spacing: 2px; margin-bottom: 0.5rem;
+    }
+
+    .footer-logo span { color: var(--white); font-style: italic; }
+
+    footer p { font-size: 0.78rem; color: rgba(255,255,255,0.3); margin-top: 0.5rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .science-grid,
+      .about-grid,
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+
+      .hero-visual { display: none; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      nav ul { display: none; }
+    }
+
+    /* Success message */
+    .form-success {
+      display: none;
+      padding: 1rem 1.5rem;
+      background: rgba(76,175,132,0.1);
+      border: 1px solid rgba(76,175,132,0.4);
+      border-radius: 3px;
+      color: #2d7a5a;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Alpyne <span>Bleu</span></a>
+  <ul>
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#comparison">Comparison</a></li>
+    <li><a href="#science">Science</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-circles"></div>
+  <div class="hero-grid">
+    <div class="hero-content">
+      <span class="hero-eyebrow">Prebiotic Fiber Infused Water</span>
+      <h1 class="hero-title">
+        Pure Hydration.<br>
+        <span class="brand-name">Alpyne Bleu.</span>
+      </h1>
+      <p class="hero-subtitle">Where Science Meets Luxury in Every Sip</p>
+      <p class="hero-desc">
+        Alpyne Bleu is not ordinary water. Enriched with prebiotic dietary fiber, our water is scientifically formulated to support your gut health, improve digestion, and elevate your daily wellness — sugar free, preservative free, and crafted with purpose.
+      </p>
+      <div class="hero-btns">
+        <a href="#benefits" class="btn-primary">Discover Benefits</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="bottle-wrapper">
+        <div class="bottle-glow"></div>
+        <div class="bottle">
+          <!-- SVG Bottle Mockup -->
+          <svg class="bottle-svg" viewBox="0 0 160 420" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bottleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#1a3060;stop-opacity:1" />
+                <stop offset="40%" style="stop-color:#0a1628;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#122040;stop-opacity:1" />
+              </linearGradient>
+              <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#e2c47a" />
+                <stop offset="100%" style="stop-color:#c9a84c" />
+              </linearGradient>
+              <linearGradient id="shineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:rgba(255,255,255,0)" />
+                <stop offset="30%" style="stop-color:rgba(255,255,255,0.08)" />
+                <stop offset="50%" style="stop-color:rgba(255,255,255,0.15)" />
+                <stop offset="70%" style="stop-color:rgba(255,255,255,0.05)" />
+                <stop offset="100%" style="stop-color:rgba(255,255,255,0)" />
+              </linearGradient>
+            </defs>
+            <!-- Cap -->
+            <rect x="55" y="18" width="50" height="28" rx="6" fill="url(#capGrad)"/>
+            <rect x="60" y="10" width="40" height="12" rx="4" fill="#d4a83c"/>
+            <!-- Neck -->
+            <path d="M62 46 Q55 65 48 90 L112 90 Q105 65 98 46 Z" fill="url(#bottleGrad)"/>
+            <!-- Body -->
+            <rect x="30" y="90" width="100" height="290" rx="14" fill="url(#bottleGrad)"/>
+            <!-- Shine -->
+            <rect x="30" y="90" width="100" height="290" rx="14" fill="url(#shineGrad)"/>
+            <!-- Label area -->
+            <rect x="36" y="140" width="88" height="180" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+            <!-- Brand name on label -->
+            <text x="80" y="208" text-anchor="middle" font-family="serif" font-size="13" fill="#c9a84c" font-weight="bold" letter-spacing="2">ALPYNE</text>
+            <text x="80" y="228" text-anchor="middle" font-family="serif" font-size="13" fill="#e2c47a" font-style="italic" letter-spacing="2">Bleu</text>
+            <line x1="50" y1="238" x2="110" y2="238" stroke="rgba(201,168,76,0.4)" stroke-width="0.8"/>
+            <text x="80" y="255" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="rgba(255,255,255,0.5)" letter-spacing="1.5">PREBIOTIC FIBER INFUSED</text>
+            <!-- Gold ring top -->
+            <rect x="30" y="90" width="100" height="6" rx="3" fill="rgba(201,168,76,0.25)"/>
+            <!-- Gold ring bottom -->
+            <rect x="30" y="374" width="100" height="6" rx="3" fill="rgba(201,168,76,0.25)"/>
+            <!-- Bottom -->
+            <ellipse cx="80" cy="380" rx="50" ry="8" fill="rgba(0,0,0,0.3)"/>
+          </svg>
+          <div class="bottle-sizes">
+            <span class="bottle-size-tag">300 ml</span>
+            <span class="bottle-size-tag">500 ml</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="benefits-header">
+    <p class="section-eyebrow">Why Alpyne Bleu</p>
+    <h2 class="section-title">Health Benefits, Scientifically Backed</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">Our prebiotic dietary fiber infusion is specifically chosen for its proven health benefits — going far beyond ordinary hydration to actively support your body's wellness systems.</p>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-icon">🦠</div>
+      <h3>Gut Health Support</h3>
+      <p>Prebiotic fiber acts as nourishment for beneficial gut bacteria (probiotics), fostering a balanced microbiome that plays a central role in your overall health, immunity, and mood regulation.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🔬</div>
+      <h3>Improved Digestion</h3>
+      <p>Dietary fiber is well-established in nutritional science as a key player in digestive efficiency. Alpyne Bleu helps your digestive system function more smoothly with every sip.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🌿</div>
+      <h3>Reduces Constipation</h3>
+      <p>Regular intake of soluble prebiotic fiber has been clinically associated with improved bowel regularity and relief from constipation — naturally and gently.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">✨</div>
+      <h3>Zero Sugar, Zero Preservatives</h3>
+      <p>Completely free from added sugar and artificial preservatives. What you get is pure, functional hydration — nothing more, nothing unnecessary.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">💧</div>
+      <h3>Superior Hydration</h3>
+      <p>Beyond fiber, Alpyne Bleu delivers clean, crisp water that hydrates at a cellular level, keeping you energized and refreshed throughout your day.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">⚖️</div>
+      <h3>Weight Management Aid</h3>
+      <p>Prebiotic fiber promotes satiety by slowing gastric emptying, which can help manage appetite and support healthy weight maintenance as part of a balanced lifestyle.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section id="comparison">
+  <div class="comparison-intro">
+    <p class="section-eyebrow">Global Benchmark</p>
+    <h2 class="section-title">Inspired by the Best — <em>Crafted for India</em></h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">Alpyne Bleu draws inspiration from Japan's celebrated Suntory Tokusui, a pioneer in functional water. We share the same philosophy of health-forward hydration — elevated for the Indian wellness consumer.</p>
+  </div>
+  <div class="comparison-table-wrapper">
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th class="col-feature">Feature / Benefit</th>
+          <th class="col-brand th-alpyne">Alpyne Bleu</th>
+          <th class="col-brand th-suntory">Suntory Tokusui</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-feature">Gut Health Support</td>
+          <td class="col-alpyne"><span class="check">✔</span> Prebiotic Fiber Infused</td>
+          <td class="col-suntory"><span class="check">✔</span> Mineral Balanced</td>
+        </tr>
+        <tr>
+          <td class="col-feature">Digestive Support</td>
+          <td class="col-alpyne"><span class="check">✔</span> Active Prebiotic Action</td>
+          <td class="col-suntory"><span class="check">✔</span> Alkaline pH Support</td>
+        </tr>
+        <tr>
+          <td class="col-feature">Sugar Free</td>
+          <td class="col-alpyne"><span class="check">✔</span> Zero Added Sugar</td>
+          <td class="col-suntory"><span class="check">✔</span> Zero Added Sugar</td>
+        </tr>
+        <tr>
+          <td class="col-feature">No Preservatives</td>
+          <td class="col-alpyne"><span class="check">✔</span> Completely Clean</td>
+          <td class="col-suntory"><span class="check">✔</span> Completely Clean</td>
+        </tr>
+        <tr>
+          <td class="col-feature">Constipation Relief</td>
+          <td class="col-alpyne"><span class="check">✔</span> Clinically Supported</td>
+          <td class="col-suntory">— Not Specified</td>
+        </tr>
+        <tr>
+          <td class="col-feature">Prebiotic Fiber Content</td>
+          <td class="col-alpyne"><span class="check">✔</span> Core Ingredient</td>
+          <td class="col-suntory"><span class="cross">✗</span> Not Present</td>
+        </tr>
+        <tr>
+          <td class="col-feature">Available in India</td>
+          <td class="col-alpyne"><span class="check">✔</span> Made in India</td>
+          <td class="col-suntory"><span class="cross">✗</span> Not Available in India</td>
+        </tr>
+        <tr>
+          <td class="col-feature">Functional Hydration</td>
+          <td class="col-alpyne"><span class="check">✔</span> Next-Gen Functional Water</td>
+          <td class="col-suntory"><span class="check">✔</span> Premium Functional Water</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="comparison-note">*Comparison is based on publicly available product information for educational purposes. Alpyne Bleu is an independent brand inspired by the global functional water category.</p>
+  </div>
+</section>
+
+<!-- SCIENCE -->
+<section id="science">
+  <div class="science-grid">
+    <div class="science-content">
+      <p class="section-eyebrow">Research & Evidence</p>
+      <h2 class="section-title">Rooted in Science, Delivered in Every Drop</h2>
+      <div class="section-divider"></div>
+      <p class="section-desc">The science behind prebiotic dietary fiber is well-established across decades of research. Alpyne Bleu is formulated with ingredients backed by peer-reviewed studies and nutritional science.</p>
+      <div class="science-stats">
+        <div class="stat-box">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Peer-reviewed studies on prebiotic fiber & gut health</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">38T</div>
+          <div class="stat-label">Microorganisms in the human gut microbiome</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">70%</div>
+          <div class="stat-label">Of the immune system resides in the gut</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">2x</div>
+          <div class="stat-label">Improved bowel regularity with daily fiber intake</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="science-papers">
+      <div class="paper-card">
+        <span class="paper-tag">Gut Microbiome</span>
+        <h4>Prebiotic Fiber and the Human Gut Microbiota</h4>
+        <p>Research published in the journal <em>Gut</em> demonstrates that dietary prebiotics selectively stimulate the growth of beneficial Bifidobacterium and Lactobacillus species, improving microbial diversity and intestinal barrier function.</p>
+        <p class="paper-source">Reference: Gibson, G.R. et al. — Expert Consensus Document, Nature Reviews Gastroenterology</p>
+      </div>
+      <div class="paper-card">
+        <span class="paper-tag">Digestive Health</span>
+        <h4>Soluble Fiber & Improved Digestive Transit</h4>
+        <p>A systematic review in the <em>American Journal of Clinical Nutrition</em> found that soluble prebiotic fiber intake significantly improves bowel frequency, stool consistency, and reduces constipation symptoms across age groups.</p>
+        <p class="paper-source">Reference: Slavin, J.L. — American Journal of Clinical Nutrition, 2013</p>
+      </div>
+      <div class="paper-card">
+        <span class="paper-tag">Immunity & Wellness</span>
+        <h4>Gut-Immunity Axis: The Role of Fiber</h4>
+        <p>Studies from the <em>Journal of Immunology</em> confirm that a healthy gut microbiome, supported by adequate dietary fiber, significantly modulates systemic immune responses and reduces inflammation markers.</p>
+        <p class="paper-source">Reference: Maslowski, K.M. & Mackay, C.R. — Nature Immunology, 2011</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <p class="section-eyebrow" style="color:var(--gold)">Our Story</p>
+      <h2 class="section-title">A Brand Born from Purpose</h2>
+      <div class="section-divider"></div>
+      <p>Alpyne Bleu was born from a simple but powerful belief — that hydration should do more. In a world flooded with sugary drinks and empty calories, we saw an opportunity to bring science-backed, functional water to India.</p>
+      <p>Inspired by the Japanese philosophy of wellness and the global success of functional water brands like Suntory Tokusui, we set out to create something uniquely Indian — crafted for our climate, our health needs, and our growing wellness consciousness.</p>
+      <p>Every bottle of Alpyne Bleu is a commitment to purity, purpose, and the science of better living.</p>
+    </div>
+    <div class="about-values">
+      <div class="value-item">
+        <div class="value-icon">🏔️</div>
+        <div>
+          <h4>The Name: Alpyne Bleu</h4>
+          <p>Inspired by alpine purity — the pristine, mineral-rich water of high mountain sources — combined with the French elegance of "Bleu," symbolizing clarity, calm, and premium quality.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">🔬</div>
+        <div>
+          <h4>Science First</h4>
+          <p>Every ingredient and formulation decision at Alpyne Bleu is guided by nutritional science and peer-reviewed research. We believe wellness products must earn trust through evidence.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">🌱</div>
+        <div>
+          <h4>Clean Label Promise</h4>
+          <p>No sugar. No artificial preservatives. No shortcuts. Alpyne Bleu is a clean-label product that you can trust completely — what's on the label is all that's in the bottle.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div style="max-width:1100px;margin:0 auto 3rem;">
+    <p class="section-eyebrow">Get In Touch</p>
+    <h2 class="section-title">Contact Us</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>We'd love to hear from you</h3>
+      <div class="contact-item">
+        <div class="contact-item-icon">📧</div>
+        <div class="contact-item-text">
+          <strong>Email</strong>
+          <span>hello@alpynebleu.com</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        <div class="contact-item-text">
+          <strong>Phone</strong>
+          <span>+91 XXXXX XXXXX</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div class="contact-item-text">
+          <strong>Location</strong>
+          <span>India</span>
+        </div>
+      </div>
+      <div class="social-links">
+        <a href="#" class="social-link">📸 Instagram</a>
+      </div>
+    </div>
+
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Your first name" required />
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Your last name" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com" required />
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 XXXXX XXXXX" />
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <select>
+          <option value="">Select a subject</option>
+          <option>Product Enquiry</option>
+          <option>Wholesale / Distribution</option>
+          <option>Partnership</option>
+          <option>Media & Press</option>
+          <option>General Enquiry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us more about your enquiry..."></textarea>
+      </div>
+      <div class="form-success" id="successMsg">✔ Thank you! Your message has been sent. We'll get back to you shortly.</div>
+      <button type="submit" class="form-submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Alpyne <span>Bleu</span></div>
+  <p>Prebiotic Fiber Infused Water &nbsp;|&nbsp; Crafted for Wellness &nbsp;|&nbsp; Made in India</p>
+  <p style="margin-top:1rem;">© 2025 Alpyne Bleu. All rights reserved.</p>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const msg = document.getElementById('successMsg');
+    msg.style.display = 'block';
+    e.target.reset();
+    setTimeout(() => { msg.style.display = 'none'; }, 5000);
+  }
+
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.benefit-card, .paper-card, .value-item, .stat-box').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
